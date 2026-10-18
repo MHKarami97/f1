@@ -78,9 +78,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        importScripts: ['push-sw.js'],
-        globPatterns: ["**/*.{js,css,html,png,svg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,jpg,jpeg,avif,gif,woff,woff2,json,webmanifest}"],
+        navigateFallback: "index.html",
         cleanupOutdatedCaches: true,
+        importScripts: ['push-sw.js'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/api\.openf1\.org\/.*/,
