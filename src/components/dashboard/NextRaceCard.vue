@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { useSessionsStore } from '@/stores'
+import { useSessionsStore, useReminderStore } from '@/stores'
 
 const store = useSessionsStore()
+const reminderStore = useReminderStore()
 const { nextMeeting, nextRaceSession } = storeToRefs(store)
 
 function formatDate(dateStr: string): string {
@@ -19,9 +20,20 @@ function formatDate(dateStr: string): string {
 <template>
   <div v-if="nextMeeting" class="card relative overflow-hidden p-6">
     <div class="checkered-corner absolute top-3 left-3 w-8 h-8 rounded opacity-40" />
-    <h3 class="text-gray-400 dark:text-gray-500 text-xs font-semibold uppercase tracking-widest mb-4">
-      مسابقه بعدی
-    </h3>
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <h3 class="text-gray-400 dark:text-gray-500 text-xs font-semibold uppercase tracking-widest">
+        مسابقه بعدی
+      </h3>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-f1-light-border bg-f1-light-surface-2 px-3 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:border-f1-red hover:text-f1-red dark:border-f1-border dark:bg-f1-surface dark:text-gray-200 dark:hover:text-f1-red"
+        @click="reminderStore.openModal"
+      >
+        <span>🔔</span>
+        <span>{{ reminderStore.linked ? 'یادآور فعال است' : 'یادآوری در تلگرام' }}</span>
+        <span v-if="reminderStore.linked" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      </button>
+    </div>
     <h2 class="text-gray-900 dark:text-white text-xl font-bold mb-1">{{ nextMeeting.meeting_official_name }}</h2>
     <p class="text-gray-500 dark:text-gray-400 text-sm mb-1">{{ nextMeeting.circuit_short_name }}</p>
     <p class="text-gray-400 dark:text-gray-500 text-xs mb-4">{{ nextMeeting.country_name }}</p>
